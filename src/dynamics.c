@@ -12,7 +12,7 @@ double	keplerian_velocity(const	t_galaxy *galaxy, double	radius)
 	
 	mass = galaxy->bh_mass;
 
-	if (radius <= 0.0 || mass <= 0.0)
+	if (radius <= 0.0 || mass < 0.0)
 		return NAN;
 
 	return sqrt(G_ASTRO * mass / radius);
@@ -105,4 +105,28 @@ double	combined_rotation_velocity(const	t_galaxy *galaxy, double	radius)
 	v_bh = keplerian_velocity(galaxy, radius);
 	v_disk = mestel_disk_velocity(galaxy);
 	return (sqrt((v_bh * v_bh) + (v_disk * v_disk)));
+}
+
+double	epicyclic_frequency(const	t_galaxy *galaxy, double	radius)
+{
+	double	disk_sigma_a;
+	double	r2;
+	double 	r3;
+	double	mass;
+	double	epi_freq;
+
+	if (galaxy == NULL || radius <= 0.0) 
+		return NAN;
+	disk_sigma_a = effective_disk_sigma_a(galaxy);
+	if (isnan(disk_sigma_a))
+		return NAN;
+	r2 = radius * radius;
+	r3 = r2 * radius;
+	mass = galaxy->bh_mass;
+	if (mass < 0.0)
+		return NAN;
+	epi_freq = sqrt((G_ASTRO * mass / r3)
+				 + (4.0 * PI * G_ASTRO * disk_sigma_a / r2));
+	return (epi_freq / PC_TO_KM);
+
 }

@@ -6,6 +6,10 @@ CFLAGS = -Wall -Wextra -Werror -Iinclude
 SRC = src/main.c src/dynamics.c
 OBJ = $(SRC:.c=.o)
 
+TEST_NAMES = test_keplerian test_mestel test_epicyclic \
+             test_keplerian_csv
+TEST_SRCS = src/dynamics.c
+
 all: $(NAME)
 
 $(NAME): $(OBJ)
@@ -14,12 +18,20 @@ $(NAME): $(OBJ)
 %.o: %.c
 	$(CC) $(CFLAGS) -c $< -o $@
 
+$(TEST_NAMES): %: tests/%.c $(TEST_SRCS)
+	$(CC) $(CFLAGS) $^ -lm -o $@
+
+test: test_keplerian test_mestel test_epicyclic
+	./test_keplerian
+	./test_mestel
+	./test_epicyclic
+
 clean:
 	rm -f $(OBJ)
 
 fclean: clean
-	rm -f $(NAME)
+	rm -f $(NAME) $(TEST_NAMES)
 
 re: fclean all
 
-.PHONY: all clean fclean re
+.PHONY: all clean fclean re test
