@@ -12,5 +12,6 @@ double	mestel_surface_density(const	t_galaxy *galaxy, double	radius);
 double	mestel_disk_velocity(const	t_galaxy *galaxy);
 double	combined_rotation_velocity(const	t_galaxy *galaxy, double	radius);
 double	epicyclic_frequency(const	t_galaxy *galaxy, double	radius);
+double	toomre_q(const	t_galaxy *galaxy, double	radius);
 
 #endif

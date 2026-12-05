@@ -8,14 +8,14 @@ double	keplerian_velocity(const	t_galaxy *galaxy, double	radius)
 	double	mass;
 
 	if (galaxy == NULL)
-		return NAN;
+		return (NAN);
 	
 	mass = galaxy->bh_mass;
 
 	if (radius <= 0.0 || mass < 0.0)
-		return NAN;
+		return (NAN);
 
-	return sqrt(G_ASTRO * mass / radius);
+	return (sqrt(G_ASTRO * mass / radius));
 }
 
 double	keplerian_angular_velocity(const	t_galaxy *galaxy, double radius)
@@ -25,7 +25,7 @@ double	keplerian_angular_velocity(const	t_galaxy *galaxy, double radius)
 	velocity = keplerian_velocity(galaxy, radius);
 
 	if (isnan(velocity))
-		return NAN;
+		return (NAN);
 
 	return (velocity / (radius * PC_TO_KM));
 }
@@ -37,7 +37,7 @@ double	keplerian_period(const	t_galaxy *galaxy, double	radius)
 	angular_velocity = keplerian_angular_velocity(galaxy, radius);
 
 	if (isnan(angular_velocity))
-		return NAN;
+		return (NAN);
 
 	return (2*PI / (angular_velocity * SECONDS_PER_YEAR));
 }
@@ -47,12 +47,12 @@ double	schwarzschild_radius(const	t_galaxy *galaxy)
 	double	mass;
 
 	if	(galaxy == NULL)
-		return NAN;
+		return (NAN);
 
 	mass = galaxy->bh_mass;
 
 	if	(mass <= 0.0)
-		return NAN;
+		return (NAN);
 
 	return ((2 * G_ASTRO * mass) / (SPEED_OF_LIGHT * SPEED_OF_LIGHT));
 }
@@ -62,12 +62,12 @@ double	effective_disk_sigma_a(const	t_galaxy *galaxy)
 	double	result;
 
 	if (galaxy == NULL)
-		return NAN;
+		return (NAN);
 	result = galaxy->disk_sigma_a;
 	if (result < 0.0)
 	{
 		if (galaxy->disk_sigma_a_error <= 0.0)
-			return NAN;
+			return (NAN);
 		result = 2.0 * galaxy->disk_sigma_a_error;
 	}
 	return (result);
@@ -78,10 +78,10 @@ double	mestel_surface_density(const	t_galaxy *galaxy, double	radius)
 	double	disk_sigma_a;
 
 	if (galaxy == NULL || radius <= 0.0)
-		return NAN;
+		return (NAN);
 	disk_sigma_a = effective_disk_sigma_a(galaxy);
 	if (isnan(disk_sigma_a))
-		return NAN;
+		return (NAN);
 	return (disk_sigma_a / radius);
 }
 
@@ -89,19 +89,20 @@ double	mestel_disk_velocity(const	t_galaxy *galaxy)
 {
 	double	disk_sigma_a;
 	if (galaxy == NULL)
-		return NAN;
+		return (NAN);
 	disk_sigma_a = effective_disk_sigma_a(galaxy);
 	if (isnan(disk_sigma_a))
-		return NAN;
+		return (NAN);
 	return (sqrt(2 * PI * G_ASTRO * disk_sigma_a));
 }
+
 double	combined_rotation_velocity(const	t_galaxy *galaxy, double	radius)
 {
 	double	v_disk;
 	double	v_bh;
 
 	if (galaxy == NULL || radius <= 0.0)
-		return NAN;
+		return (NAN);
 	v_bh = keplerian_velocity(galaxy, radius);
 	v_disk = mestel_disk_velocity(galaxy);
 	return (sqrt((v_bh * v_bh) + (v_disk * v_disk)));
@@ -116,17 +117,31 @@ double	epicyclic_frequency(const	t_galaxy *galaxy, double	radius)
 	double	epi_freq;
 
 	if (galaxy == NULL || radius <= 0.0) 
-		return NAN;
+		return (NAN);
 	disk_sigma_a = effective_disk_sigma_a(galaxy);
 	if (isnan(disk_sigma_a))
-		return NAN;
+		return (NAN);
 	r2 = radius * radius;
 	r3 = r2 * radius;
 	mass = galaxy->bh_mass;
 	if (mass < 0.0)
-		return NAN;
+		return (NAN);
 	epi_freq = sqrt((G_ASTRO * mass / r3)
 				 + (4.0 * PI * G_ASTRO * disk_sigma_a / r2));
 	return (epi_freq / PC_TO_KM);
+}
 
+double	toomre_q(const	t_galaxy *galaxy, double	radius)
+{
+	double	kappa;
+	double	sigma;
+
+	if (galaxy == NULL || radius <= 0.0)
+		return (NAN);
+	kappa = epicyclic_frequency(galaxy, radius);
+	sigma = mestel_surface_density(galaxy, radius);
+	if (isnan(kappa) || isnan(sigma) || sigma <= 0.0)
+		return (NAN);
+	return ((kappa * PC_TO_KM * PAPER_SOUND_SPEED)
+			/ (PI * G_ASTRO * sigma));
 }
