@@ -7,5 +7,9 @@ double	keplerian_velocity(const	t_galaxy *galaxy, double	radius);
 double	keplerian_angular_velocity(const	t_galaxy *galaxy, double radius);
 double	keplerian_period(const	t_galaxy *galaxy, double	radius);
 double	schwarzschild_radius(const	t_galaxy *galaxy);
+double	effective_disk_sigma_a(const	t_galaxy *galaxy);
+double	mestel_surface_density(const	t_galaxy *galaxy, double	radius);
+double	mestel_disk_velocity(const	t_galaxy *galaxy);
+double	combined_rotation_velocity(const	t_galaxy *galaxy, double	radius);
 
-#endif 
+#endif
