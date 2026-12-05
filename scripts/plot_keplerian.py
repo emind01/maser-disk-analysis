@@ -10,7 +10,7 @@ data = np.loadtxt(
 radius = data[:,0]
 velocity = data[:,1]
 
-plt.plot(radius, velocity, label="Keplerian rotation")
+plt.plot(radius, velocity, marker="o", markersize=5, label="Keplerian rotation")
 
 plt.xlabel("Radius (pc)")
 plt.ylabel("Velocity (km/s)")
