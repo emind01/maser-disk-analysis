@@ -1,0 +1,26 @@
+AGNs,"RA, Dec",D_A,D_L,Reference for,N,Synthesized beam,Velocity,Reference for
+,(J2000.0),(Mpc),(Mpc),distances dagger,,"(mas x mas, deg)",definitions double_dagger,maser data section
+(1),(2),(3),(4),(5),(6),(7),(8),(9)
+CGCG 074-064,"14h 03m 04.4s, 08 deg 56 arcmin 51 arcsec",87.6,91.8,1,120,"1.12 x 0.40, -6.91","O, L",1
+ESO558-G009,"07h 04m 21.0s, -21 deg 35 arcmin 19 arcsec",104,110,2,37,"1.30 x 0.39, -6","O, L",2
+IC 1481,"23h 19m 25.1s, 05 deg 54 arcmin 22 arcsec",76.6,79.6,2,11,"1.64 x 0.59, -9.2","R, L",3
+IC 2560,"10h 16m 18.7s, -33 deg 33 arcmin 50 arcsec",41.1,41.9,3,51,"1.00 x 0.36, -18","R, L",4
+IRAS 08452-0011,"08h 47m 47.7s, -00 deg 22 arcmin 51 arcsec",200,221,2,39,"1.47 x 0.69, -7.5","O, L",5
+J0437+2456,"04h 37m 03.7s, 24 deg 56 arcmin 07 arcsec",64.5,66.6,2,66,"1.11 x 0.37, -15","O, L",2
+Mrk 1029,"02h 17m 03.6s, 05 deg 17 arcmin 31 arcsec",116,124,2,12,"1.14 x 0.49, -3","O, L",2
+NGC 1194,"03h 03m 49.1s, -01 deg 06 arcmin 13 arcsec",52.5,53.9,2,16,"2.45 x 0.36, -7.5","O, L",6
+NGC 1320,"03h 24m 48.7s, -03 deg 02 arcmin 32 arcsec",37,37.7,4,18,"1.20 x 0.34, -8","O, L",2
+NGC 2273,"06h 50m 08.7s, 60 deg 50 arcmin 45 arcsec",28.7,29,2,126,"0.69 x 0.39, -22.4","O, L",6
+NGC 2960,"09h 40m 36.4s, 03 deg 34 arcmin 37 arcsec",90.5,93.5,5,125,"0.97 x 0.45, 5.3","O, L",6
+NGC 3079,"10h 01m 57.9s, 55 deg 40 arcmin 47 arcsec",16.6,16.7,6,37 double_bar,"0.43 x 0.35, 4","R, L",7
+NGC 3393,"10h 48m 23.5s, -25 deg 09 arcmin 43 arcsec",55.3,56.7,2,17,"3.5 x 1, -1","O, H",8
+NGC 4258,"12h 18m 57.5s, 47 deg 18 arcmin 14 arcsec",7.58,7.61,7,3851,"0.65 x 0.53, 12.5","O, L",9
+NGC 4388,"12h 25m 46.8s, 12 deg 39 arcmin 44 arcsec",18.41,18.77,2,5,"1.23 x 0.32, -9.27","O, L",6
+NGC 4945,"13h 05m 27.4s, -49 deg 28 arcmin 05 arcsec",3.71,3.72,8,9,,"R, H",10
+NGC 5495,"14h 12m 23.4s, -27 deg 06 arcmin 30 arcsec",92.9,97.5,2,8,"1.49 x 0.38, -11","O, L",2
+NGC 5765b,"14h 50m 51.5s, 05 deg 06 arcmin 52 arcsec",112.2,118.8,9,152,"1.04 x 0.27, -10.49","O, L",11
+NGC 6264,"16h 57m 16.1s, 27 deg 50 arcmin 59 arcsec",132.1,141.2,9,121,"0.93 x 0.38, -24.8","O, L",6
+NGC 6323,"17h 13m 18.1s, 43 deg 46 arcmin 57 arcsec",109.4,115.2,9,99,"0.58 x 0.24, -13.6","O, L",6
+NGC 7738,"23h 44m 02.0s, 00 deg 31 arcmin 00 arcsec",88.5,92.5,10,143,"1.36 x 0.48, -10","R, L",12
+UGC 3789,"07h 19m 30.9s, 59 deg 21 arcmin 19 arcsec",51.5,52.6,9,60,"0.35 x 0.22, -17","O, L",13
+UGC 6093,"11h 00m 48.0s, 10 deg 43 arcmin 41 arcsec",146,157,2,10,"1.00 x 0.29, -11.63","O, L",14
