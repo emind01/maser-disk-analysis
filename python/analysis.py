@@ -7,7 +7,7 @@ GALAXIES_CSV = ROOT / "data/analysis_tables/galaxies.csv"
 MASER_EXECUTABLE = ROOT / "maser"
 
 def	calculate_q(galaxy):
-	arguments = [
+	arguments = [					#./maser 38350000 720000 140000 0.1053 0.2977
 		str(MASER_EXECUTABLE),
 		str(galaxy.bh_mass),
 		str(galaxy.disk_sigma_a),
@@ -17,13 +17,15 @@ def	calculate_q(galaxy):
 	]
 
 	result = subprocess.run(
-		arguments,
-		capture_output=True,
-		text=True,
-		check=True,
-	)
+		arguments, capture_output=True, text=True, check=True, 	#"0.3255924152,0.1978836946\n"
+	)			
+								
+	output = result.stdout.strip()  #"0.3255924152,0.1978836946"
+	values = output.split(",")		#["0.3255924152", "0.1978836946"]
 
-	q_in, q_out = map(float, result.stdout.strip().split(","))
+	q_in = float(values[0])
+	q_out = float(values[1])
+
 	return q_in, q_out
 
 def	main():

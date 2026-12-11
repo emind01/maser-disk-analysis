@@ -3,74 +3,53 @@ import pandas as pd
 
 from analysis import calculate_q
 
-ROOT = 	Path(__file__).resolve().parent.parent
+
+ROOT = Path(__file__).resolve().parent.parent
 GALAXIES_CSV = ROOT / "data/analysis_tables/galaxies.csv"
 REFERENCE_CSV = ROOT / "data/analysis_tables/toomre_reference.csv"
 
+def compare_q(calculated_q, reference_text):
+    if reference_text.startswith("<"):
+        limit = float(reference_text.removeprefix("<"))
+
+        if calculated_q < limit:
+            return "PASS"
+        else:
+            return "FAIL"
+
+    else:
+
+        reference_q = float(reference_text)
+
+        difference = abs(calculated_q - reference_q)
+        percentage = difference / abs(reference_q) * 100
+
+        return f"{percentage:.3f}%"
+
 def main():
-	galaxies = pd.read_csv(GALAXIES_CSV)
-	references = pd.read_csv(REFERENCE_CSV, dtype={"q_in_cs": str, "q_out_cs": str})
 
-	for column in ["q_in_cs", "q_out_cs"]:
-		references[column + "_upper"] = (
-			references[column].str.startswith("<")
-		)
+    galaxies = pd.read_csv(GALAXIES_CSV)
+    references = pd.read_csv(REFERENCE_CSV, dtype={"q_in_cs": str, "q_out_cs": str})
 
-		references[column] = pd.to_numeric(
-			references[column].str.removeprefix("<")
-		)
+    reference_data = {}
 
-	results = []
+    for reference in references.itertuples(index=False):
+        reference_data[reference.name] = reference
 
-	for galaxy in galaxies.itertuples(index=False):
-		q_in, q_out = calculate_q(galaxy)
+    for galaxy in galaxies.itertuples(index=False):
 
-		results.append({
-			"name" : galaxy.name,
-			"q_in_calc" : q_in,
-			"q_out_calc" : q_out,
-		})
+        q_in, q_out = calculate_q(galaxy)
 
-	calculated = pd.DataFrame(results)
+        reference = reference_data[galaxy.name]
 
-	comparison = calculated.merge(
-		references,
-		on="name",
-		how="inner",
-		validate="one_to_one",
-	)
+        in_result = compare_q(q_in, reference.q_in_cs)
+        out_result = compare_q(q_out, reference.q_out_cs)
 
-	if len(comparison) != len(galaxies) or len(comparison) != len(references):
-		raise ValueError("missing galxies from the comparison")
-
-	for side in ["in", "out"]:
-		calculated_q = comparison[f"q_{side}_calc"]
-		reference_q = comparison[f"q_{side}_cs"]
-		upper_limit = comparison[f"q_{side}_cs_upper"]
-
-		comparison[f"{side}_error_pct"] = (
-			(calculated_q - reference_q).abs()
-			/ reference_q.abs() * 100 
-		).where(~upper_limit)
-
-		comparison[f"{side}_within_limit"] = (
-			calculated_q < reference_q
-		).where(upper_limit)
-
-	for row in comparison.itertuples(index=False):
-		if row.q_in_cs_upper or row.q_out_cs_upper:
-			print(
-				f"{row.name:<18} | Upper limits: "
-				f"{'PASS' if row.in_within_limit else 'FAIL'} | "
-				f"{'PASS' if row.out_within_limit else 'FAIL'}" 
-			)
-
-		else:
-			print(
-				f"{row.name:<18} | "
-				f"In: {row.in_error_pct:7.3f}% | "
-				f"Out: {row.out_error_pct:7.3f}%" 
-			)
+        print(
+            f"{galaxy.name:<18} | "
+            f"In: {in_result} | "
+            f"Out: {out_result}"
+        )
 
 if __name__ == "__main__":
-	main()
+    main()
