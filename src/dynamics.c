@@ -135,6 +135,9 @@ double	toomre_q(const	t_galaxy *galaxy, double	radius)
 {
 	double	kappa;
 	double	sigma;
+	// double	cs;
+
+	// cs = PAPER_SOUND_SPEED * sqrt(galaxy->outer_radius / radius);
 
 	if (galaxy == NULL || radius <= 0.0)
 		return (NAN);

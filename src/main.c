@@ -39,7 +39,7 @@ int main(int argc, char **argv)
         profile = 1;
     else if (argc != 6)
     {
-        fprintf(stderr, "Invalid arguments\n");
+        fprintf(stderr, "invalid arguments\n");
         return (1);
     }
 
@@ -51,7 +51,7 @@ int main(int argc, char **argv)
         || parse_argument(argv[4 + offset], &galaxy.inner_radius) == -1
         || parse_argument(argv[5 + offset], &galaxy.outer_radius) == -1)
     {
-        fprintf(stderr, "Invalid numerical argument\n");
+        fprintf(stderr, "invalid numerical argument\n");
         return (1);
     }  
     

@@ -8,7 +8,7 @@ SRC = src/main.c src/dynamics.c
 OBJ = $(SRC:.c=.o)
 
 PHYSICS_TESTS = test_keplerian test_mestel test_epicyclic \
-                test_keplerian_csv test_toomre
+                test_keplerian_csv test_toomre test_ngc4258
 
 all: $(NAME)
 
