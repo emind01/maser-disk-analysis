@@ -148,3 +148,38 @@ double	toomre_q(const	t_galaxy *galaxy, double	radius)
 	return ((kappa * PC_TO_KM * PAPER_SOUND_SPEED)
 			/ (PI * G_ASTRO * sigma));
 }
+
+double	temperature_profile(double	r, double	r0, double	T0, double q)
+{
+	return T0 * pow(r / r0, -q);
+}
+
+double	sound_speed(double	temperature)
+{
+	return 0.08 * sqrt(temperature);
+}
+
+double	toomre_q_temperature(const t_galaxy *galaxy, double radius, double r0, double T0, double q)
+{
+    double  kappa;
+    double  sigma;
+    double  temperature;
+    double  cs;
+
+    if (galaxy == NULL || !isfinite(radius) || radius <= 0.0
+        || !isfinite(r0) || r0 <= 0.0
+        || !isfinite(T0) || T0 <= 0.0 || !isfinite(q))
+        return (NAN);
+
+    kappa = epicyclic_frequency(galaxy, radius);
+    sigma = mestel_surface_density(galaxy, radius);
+    temperature = temperature_profile(radius, r0, T0, q);
+    cs = sound_speed(temperature);
+
+    if (!isfinite(kappa) || !isfinite(sigma) || sigma <= 0.0
+        || !isfinite(cs) || cs <= 0.0)
+        return (NAN);
+
+    return ((kappa * PC_TO_KM * cs)
+            / (PI * G_ASTRO * sigma));
+}

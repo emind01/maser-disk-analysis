@@ -1,6 +1,7 @@
 *.o
 *.so
 maser
+/build/
 test_keplerian
 test_mestel
 test_epicyclic

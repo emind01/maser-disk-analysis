@@ -13,5 +13,8 @@ double	mestel_disk_velocity(const	t_galaxy *galaxy);
 double	combined_rotation_velocity(const	t_galaxy *galaxy, double	radius);
 double	epicyclic_frequency(const	t_galaxy *galaxy, double	radius);
 double	toomre_q(const	t_galaxy *galaxy, double	radius);
+double	temperature_profile(double	r, double	r0, double	T0, double q);
+double	sound_speed(double	temperature);
+double  toomre_q_temperature(const t_galaxy *galaxy, double radius, double r0, double T0, double q);
 
 #endif
